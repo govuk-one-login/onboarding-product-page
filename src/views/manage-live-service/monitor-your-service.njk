@@ -1,0 +1,31 @@
+{% extends "base-side-nav.njk" %}
+{% from "macros/breadcrumbs.njk" import breadcrumbs %}
+
+{% set pageTitle = "Monitor your service" %}
+{% set headerNavigationActiveItem = "documentation" %}
+{% set sideNav = {name: "documentation", active: "monitor-your-service"} %}
+{% set breadcrumbs = breadcrumbs([{text: "Documentation", href: "/documentation"}, {text: "Manage a live service", href: "/documentation/manage-a-live-service"}]) %}
+
+{% block mainContent %}
+  <h1 class="govuk-heading-l">Monitor your service</h1>
+  <p class="govuk-body">Once your service is live with GOV.UK One Login, you can check its availability and understand how users are progressing through their GOV.UK One Login journeys.</p>
+
+  <h2 class="govuk-heading-m">Check service availability</h2>
+  <p class="govuk-body">Use the <a class="govuk-link" href="https://status.account.gov.uk/">GOV.UK One Login status page</a> to check whether GOV.UK One Login is working as expected.</p>
+  <p class="govuk-body">Select <strong>Subscribe to updates</strong> to receive notifications about incidents and planned maintenance that could affect your service.</p>
+
+  <h2 class="govuk-heading-m">Understand how users are progressing</h2>
+  <p class="govuk-body">You can use the GOV.UK One Login analytics dashboard to understand how users are progressing through their GOV.UK One Login journeys.</p>
+  <p class="govuk-body">The dashboard includes measures such as:</p>
+  <ul class="govuk-list govuk-list--bullet">
+    <li><strong>Identity issued rate:</strong> the proportion of users who start an identity proving journey and successfully prove their identity.</li>
+    <li><strong>Completion rate:</strong> the proportion of users who complete a journey they have started.</li>
+  </ul>
+  <p class="govuk-body">Analytics cover the GOV.UK One Login part of the journey, from when a user creates or signs into their account until they return to your service.</p>
+  <p class="govuk-body">They do not cover what happens within your own service.</p>
+
+  <h3 class="govuk-heading-s">Get access to the analytics dashboard</h3>
+  <p class="govuk-body">Your team can nominate people who need access to the dashboard.</p>
+  <p class="govuk-body">You'll need to nominate one person as an administrator. They can then manage dashboard access for other members of your team.</p>
+  <p class="govuk-body">Contact your GOV.UK One Login engagement manager if your team needs access.</p>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base-side-nav.njk" %}
+{% from "macros/breadcrumbs.njk" import breadcrumbs %}
+
+{% set pageTitle = "Manage your integration" %}
+{% set headerNavigationActiveItem = "documentation" %}
+{% set sideNav = {name: "documentation", active: "manage-your-integration"} %}
+{% set breadcrumbs = breadcrumbs([{text: "Documentation", href: "/documentation"}, {text: "Manage a live service", href: "/documentation/manage-a-live-service"}]) %}
+
+{% block mainContent %}
+  <h1 class="govuk-heading-l">Manage your integration</h1>
+  <p class="govuk-body">Content to follow.</p>
+{% endblock %}

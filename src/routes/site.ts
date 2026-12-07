@@ -128,4 +128,32 @@ router.get("/documentation/design-recommendations/start-page", (req, res) => {
     res.render("documentation-start-page.njk");
 });
 
+router.get("/documentation/manage-a-live-service", (req, res) => {
+    res.render("manage-live-service.njk");
+});
+
+router.get("/documentation/manage-a-live-service/monitor-your-service", (req, res) => {
+    res.render("manage-live-service/monitor-your-service.njk");
+});
+
+router.get("/documentation/manage-a-live-service/get-support", (req, res) => {
+    res.render("manage-live-service/get-support.njk");
+});
+
+router.get("/documentation/manage-a-live-service/manage-your-integration", (req, res) => {
+    res.render("manage-live-service/manage-your-integration.njk");
+});
+
+router.get("/documentation/manage-a-live-service/keep-your-service-information-up-to-date", (req, res) => {
+    res.render("manage-live-service/keep-your-service-information-up-to-date.njk");
+});
+
+router.get("/documentation/manage-a-live-service/stay-informed", (req, res) => {
+    res.render("manage-live-service/stay-informed.njk");
+});
+
+router.get("/documentation/manage-a-live-service/make-changes-to-your-service", (req, res) => {
+    res.render("manage-live-service/make-changes-to-your-service.njk");
+});
+
 export default router;

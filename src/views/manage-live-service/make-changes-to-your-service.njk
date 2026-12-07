@@ -1,0 +1,12 @@
+{% extends "base-side-nav.njk" %}
+{% from "macros/breadcrumbs.njk" import breadcrumbs %}
+
+{% set pageTitle = "Make changes to your service" %}
+{% set headerNavigationActiveItem = "documentation" %}
+{% set sideNav = {name: "documentation", active: "make-changes-to-your-service"} %}
+{% set breadcrumbs = breadcrumbs([{text: "Documentation", href: "/documentation"}, {text: "Manage a live service", href: "/documentation/manage-a-live-service"}]) %}
+
+{% block mainContent %}
+  <h1 class="govuk-heading-l">Make changes to your service</h1>
+  <p class="govuk-body">Content to follow.</p>
+{% endblock %}
