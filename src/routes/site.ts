@@ -144,10 +144,6 @@ router.get("/documentation/manage-a-live-service/manage-your-integration", (req,
     res.render("manage-live-service/manage-your-integration.njk");
 });
 
-router.get("/documentation/manage-a-live-service/keep-your-service-information-up-to-date", (req, res) => {
-    res.render("manage-live-service/keep-your-service-information-up-to-date.njk");
-});
-
 router.get("/documentation/manage-a-live-service/stay-informed", (req, res) => {
     res.render("manage-live-service/stay-informed.njk");
 });
