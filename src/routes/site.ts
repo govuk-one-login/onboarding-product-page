@@ -140,16 +140,12 @@ router.get("/documentation/manage-a-live-service/get-support", (req, res) => {
     res.render("manage-live-service/get-support.njk");
 });
 
-router.get("/documentation/manage-a-live-service/manage-your-integration", (req, res) => {
-    res.render("manage-live-service/manage-your-integration.njk");
+router.get("/documentation/manage-a-live-service/make-changes-to-your-integration", (req, res) => {
+    res.render("manage-live-service/make-changes-to-your-integration.njk");
 });
 
 router.get("/documentation/manage-a-live-service/stay-informed", (req, res) => {
     res.render("manage-live-service/stay-informed.njk");
-});
-
-router.get("/documentation/manage-a-live-service/make-changes-to-your-service", (req, res) => {
-    res.render("manage-live-service/make-changes-to-your-service.njk");
 });
 
 export default router;
