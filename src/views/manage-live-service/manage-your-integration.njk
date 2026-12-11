@@ -1,0 +1,43 @@
+{% extends "base-side-nav.njk" %}
+{% from "macros/breadcrumbs.njk" import breadcrumbs %}
+
+{% set pageTitle = "Manage your integration" %}
+{% set headerNavigationActiveItem = "documentation" %}
+{% set sideNav = {name: "documentation", active: "manage-your-integration"} %}
+{% set breadcrumbs = breadcrumbs([{text: "Documentation", href: "/documentation"}, {text: "Manage a live service", href: "/documentation/manage-a-live-service"}]) %}
+
+{% block mainContent %}
+  <h1 class="govuk-heading-l">Manage your integration</h1>
+  <p class="govuk-body">The main route for managing your live service is the GOV.UK One Login Live Services Hub. Use it to raise support tickets, submit change requests, update your team's contact details and tell GOV.UK One Login about significant changes to your service.</p>
+
+  <h2 class="govuk-heading-m">Testing changes</h2>
+  <p class="govuk-body">Before raising a change request for production, you can test configuration changes in the integration environment using <a class="govuk-link" href="https://admin.sign-in.service.gov.uk">GOV.UK One Login Admin</a>. This helps you confirm changes work as expected before they are applied to your live service.</p>
+
+  <h2 class="govuk-heading-m">Making changes to your configuration</h2>
+  <p class="govuk-body">You must tell GOV.UK One Login if any information you previously provided changes, or if you anticipate a Material Change to your service.</p>
+  <p class="govuk-body">A Material Change can include:</p>
+  <ul class="govuk-list govuk-list--bullet">
+    <li>substantive new features or services</li>
+    <li>substantive operational policy changes</li>
+    <li>significant changes to the demographics of your users</li>
+    <li>other changes that could materially affect GOV.UK One Login</li>
+  </ul>
+  <p class="govuk-body">You must not make a Material Change without completing the relevant Connecting Process or obtaining prior written consent from GDS.</p>
+
+  <h2 class="govuk-heading-m">Sector identifier</h2>
+  <p class="govuk-body">Take particular care with your sector identifier. Do not change it once your service has started signing up or migrating users — doing so changes the subject identifiers generated for your users.</p>
+
+  <h2 class="govuk-heading-m">Contacts and access</h2>
+  <p class="govuk-body">GOV.UK One Login relies on your contact information for incidents, security and other operational matters. Keep the following contacts up to date in the Live Services Hub:</p>
+  <ul class="govuk-list govuk-list--bullet">
+    <li>public-facing support</li>
+    <li>technical escalation</li>
+    <li>business or leadership escalation</li>
+    <li>fraud monitoring</li>
+    <li>security</li>
+  </ul>
+  <p class="govuk-body">These should include in-hours details and, where applicable, out-of-hours details.</p>
+
+  <h3 class="govuk-heading-s">Analytics access</h3>
+  <p class="govuk-body">Your team nominates an analytics administrator, who can then manage dashboard access for other team members. <a class="govuk-link" href="/documentation/manage-a-live-service/monitor-your-service">Find out more about the analytics dashboard</a>.</p>
+{% endblock %}

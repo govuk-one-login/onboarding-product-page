@@ -1,0 +1,43 @@
+{% extends "base-side-nav.njk" %}
+{% from "macros/breadcrumbs.njk" import breadcrumbs %}
+
+{% set pageTitle = "Make changes to your integration" %}
+{% set headerNavigationActiveItem = "documentation" %}
+{% set sideNav = {name: "documentation", active: "make-changes-to-your-integration"} %}
+{% set breadcrumbs = breadcrumbs([{text: "Documentation", href: "/documentation"}, {text: "Manage a live service", href: "/documentation/manage-a-live-service"}]) %}
+
+{% block mainContent %}
+  <h1 class="govuk-heading-l">Make changes to your integration</h1>
+  <p class="govuk-body">The main route for managing your live service is the GOV.UK One Login Live Services Hub. Use it to raise support tickets, submit change requests, update your team's contact details and tell GOV.UK One Login about significant changes to your service.</p>
+
+  <h2 class="govuk-heading-m">Testing changes</h2>
+  <p class="govuk-body">Before raising a change request for production, you can test configuration changes in the integration environment using <a class="govuk-link" href="https://admin.sign-in.service.gov.uk">GOV.UK One Login Admin</a>. This helps you confirm changes work as expected before they are applied to your live service.</p>
+
+  <h2 class="govuk-heading-m">Making changes to your configuration</h2>
+  <p class="govuk-body">Some changes to your service may require GOV.UK One Login's approval before you make them. Contact your engagement manager or raise a request through the Live Services Hub if you're planning significant changes to your service.</p>
+
+  <h3 class="govuk-heading-s">Sector identifier</h3>
+  <p class="govuk-body">Take particular care with your sector identifier. Do not change it once your service has started signing up or migrating users — doing so changes the subject identifiers generated for your users.</p>
+
+  <h2 class="govuk-heading-m">Adding a new GOV.UK One Login capability</h2>
+  <p class="govuk-body">You can add services as part of your agreement with GDS. Contact your engagement manager to discuss adding a new capability. The new service becomes available once GDS approves the relevant agreement.</p>
+  <p class="govuk-body">You can also register your interest in additional GOV.UK One Login services. <a class="govuk-link" href="/about">Find out more about what GOV.UK One Login offers</a>.</p>
+
+  <h2 class="govuk-heading-m">Decommissioning your integration</h2>
+  <p class="govuk-body">If you need to decommission your integration, contact your engagement manager. You will need to give written notice and work with GDS on an exit plan, including timely disconnection and, where applicable, an orderly move to a replacement service.</p>
+  <p class="govuk-body">Once you have stopped using GOV.UK One Login, you must return or destroy relevant confidential information and personal data in line with your agreement with GDS.</p>
+
+  <h2 class="govuk-heading-m">Contacts and access</h2>
+  <p class="govuk-body">GOV.UK One Login relies on your contact information for incidents, security and other operational matters. Keep the following contacts up to date in the Live Services Hub:</p>
+  <ul class="govuk-list govuk-list--bullet">
+    <li>public-facing support</li>
+    <li>technical escalation</li>
+    <li>business or leadership escalation</li>
+    <li>fraud monitoring</li>
+    <li>security</li>
+  </ul>
+  <p class="govuk-body">These should include in-hours details and, where applicable, out-of-hours details.</p>
+
+  <h3 class="govuk-heading-s">Analytics access</h3>
+  <p class="govuk-body">Your team nominates an analytics administrator, who can then manage dashboard access for other team members. <a class="govuk-link" href="/documentation/manage-a-live-service/monitor-your-service">Find out more about the analytics dashboard</a>.</p>
+{% endblock %}

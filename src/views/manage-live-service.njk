@@ -1,0 +1,19 @@
+{% extends "base-side-nav.njk" %}
+{% from "macros/breadcrumbs.njk" import breadcrumbs %}
+
+{% set pageTitle = "Manage a live service" %}
+{% set metaDescription = "How to manage, maintain and get support for your GOV.UK One Login integration" %}
+{% set headerNavigationActiveItem = "documentation" %}
+{% set sideNav = {name: "documentation", active: "manage-a-live-service"} %}
+{% set breadcrumbs = breadcrumbs([{text: "Documentation", href: "/documentation"}]) %}
+
+{% block mainContent %}
+  <h1 class="govuk-heading-l">Manage a live service</h1>
+  <p class="govuk-body">This section is for teams whose service is already live with GOV.UK One Login. It covers your day-to-day responsibilities and the tools and processes available to you.</p>
+  <ul class="govuk-list govuk-list--bullet">
+    <li><a class="govuk-link" href="/documentation/manage-a-live-service/monitor-your-service">monitor your service</a> using the status page and analytics dashboard</li>
+    <li><a class="govuk-link" href="/documentation/manage-a-live-service/make-changes-to-your-integration">make changes to your integration</a> including configuration changes, adding capabilities and decommissioning</li>
+    <li><a class="govuk-link" href="/documentation/manage-a-live-service/stay-informed">stay informed</a> about changes, the roadmap and live RP meetings</li>
+    <li><a class="govuk-link" href="/documentation/manage-a-live-service/get-support">get support</a> for technical issues, user support and incidents</li>
+  </ul>
+{% endblock %}
