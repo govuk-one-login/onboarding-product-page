@@ -54,41 +54,33 @@ Mappings:
     local:
       cslsLoggingEnabled: false
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
-      dynatraceLoggingEnabled: false # Local builds do not support dynatrace
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     demo:
       cslsLoggingEnabled: true
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
-      dynatraceLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     dev:
       cslsLoggingEnabled: true
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
-      dynatraceLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     build:
       cslsLoggingEnabled: true
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
-      dynatraceLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     staging:
       cslsLoggingEnabled: true
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
-      dynatraceLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     integration:
       cslsLoggingEnabled: true
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
-      dynatraceLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     production:
       cslsLoggingEnabled: true
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
-      dynatraceLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceProductionVariables
     default:
       cslsLoggingEnabled: false
-      dynatraceLoggingEnabled: false
   # https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html
   ElasticLoadBalancer:
     eu-west-2:
@@ -123,13 +115,6 @@ Conditions:
       - !Ref Environment
       - cslsLoggingEnabled
       - DefaultValue: !FindInMap [ LoggingConfiguration, default, cslsLoggingEnabled ]
-  DynatraceLoggingEnabled: !Equals
-    - true
-    - !FindInMap
-      - LoggingConfiguration
-      - !Ref Environment
-      - dynatraceLoggingEnabled
-      - DefaultValue: !FindInMap [ LoggingConfiguration, default, dynatraceLoggingEnabled ]
   IsEphemeral: !Or [ !Equals [ !Ref Environment, "local" ], !Equals [ !Ref Environment, "demo" ] ]
   IsProd: !Equals [ !Ref Environment, "production" ]
   IsDevelopmentAccount: !Or [
@@ -198,30 +183,18 @@ Resources:
             - Name: ENVIRONMENT
               Value: !Ref Environment
           Secrets:
-            - !If
-              - DynatraceLoggingEnabled
-              - Name: DT_TENANT
-                ValueFrom: !Join
-                  - ''
-                  - - !FindInMap [ LoggingConfiguration, !Ref Environment, dynatraceSecretArn, DefaultValue: "" ]
-                    - ':DT_TENANT::'
-              - !Ref AWS::NoValue
-            - !If
-              - DynatraceLoggingEnabled
-              - Name: DT_TENANTTOKEN
-                ValueFrom: !Join
-                  - ''
-                  - - !FindInMap [ LoggingConfiguration, !Ref Environment, dynatraceSecretArn, DefaultValue: "" ]
-                    - ':DT_TENANTTOKEN::'
-              - !Ref AWS::NoValue
-            - !If
-              - DynatraceLoggingEnabled
-              - Name: DT_CONNECTION_POINT
-                ValueFrom: !Join
-                  - ''
-                  - - !FindInMap [ LoggingConfiguration, !Ref Environment, dynatraceSecretArn, DefaultValue: "" ]
-                    - ':DT_CONNECTION_POINT::'
-              - !Ref AWS::NoValue
+            - Name: DT_TENANT
+              ValueFrom: !Sub
+              - "${DynatraceSecretArn}:DT_TENANT::"
+              - DynatraceSecretArn: !FindInMap [ LoggingConfiguration, !Ref Environment, dynatraceSecretArn ]
+            - Name: DT_TENANTTOKEN
+              ValueFrom: !Sub
+              - "${DynatraceSecretArn}:DT_TENANTTOKEN::"
+              - DynatraceSecretArn: !FindInMap [ LoggingConfiguration, !Ref Environment, dynatraceSecretArn ]
+            - Name: DT_CONNECTION_POINT
+              ValueFrom: !Sub
+              - "${DynatraceSecretArn}:DT_CONNECTION_POINT::"
+              - DynatraceSecretArn: !FindInMap [ LoggingConfiguration, !Ref Environment, dynatraceSecretArn ]
             - Name: JIRA_SCOPED_TOKEN
               ValueFrom: !FindInMap [ JiraCredentialsSecretArn, Environment, !Ref Environment ]
           PortMappings:
