@@ -52,35 +52,19 @@ Rules:
 Mappings:
   LoggingConfiguration:
     local:
-      cslsLoggingEnabled: false
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     demo:
-      cslsLoggingEnabled: true
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     dev:
-      cslsLoggingEnabled: true
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     build:
-      cslsLoggingEnabled: true
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     staging:
-      cslsLoggingEnabled: true
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     integration:
-      cslsLoggingEnabled: true
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
     production:
-      cslsLoggingEnabled: true
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceProductionVariables
-    default:
-      cslsLoggingEnabled: false
   # https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html
   ElasticLoadBalancer:
     eu-west-2:
@@ -108,13 +92,6 @@ Conditions:
   Subdomain: !Not [ !Equals [ !Ref DeploymentName, self-service ] ]
   NonDevEnv: !Equals [ !Ref DeploymentName, self-service ]
   UsePermissionsBoundary: !Not [ !Equals [ !Ref PermissionsBoundary, "" ] ]
-  CslsLoggingEnabled: !Equals
-    - true
-    - !FindInMap
-      - LoggingConfiguration
-      - !Ref Environment
-      - cslsLoggingEnabled
-      - DefaultValue: !FindInMap [ LoggingConfiguration, default, cslsLoggingEnabled ]
   IsEphemeral: !Or [ !Equals [ !Ref Environment, "local" ], !Equals [ !Ref Environment, "demo" ] ]
   IsProd: !Equals [ !Ref Environment, "production" ]
   IsDevelopmentAccount: !Or [
@@ -265,15 +242,6 @@ Resources:
             Operation:
               Deidentify:
                 MaskConfig: { }
-
-  FrontendLogCslsSubscriptionFilter:
-    Type: AWS::Logs::SubscriptionFilter
-    Condition: CslsLoggingEnabled
-    Properties:
-      LogGroupName: !Ref FrontendLogsGroup
-      FilterName: "ECS logs for Frontend Service"
-      FilterPattern: ""
-      DestinationArn: !FindInMap [ LoggingConfiguration, !Ref Environment, clslSubscriptionFilterArn, DefaultValue: "" ]
 
   ExecutionRole:
     Type: AWS::IAM::Role
