@@ -2,7 +2,7 @@ import {Then} from "@cucumber/cucumber";
 import {checkUrl, getLink} from "./shared-functions";
 
 Then("the Slack link will contain the correct URL", async function () {
-    const slackLinkText = "Slack channel";
+    const slackLinkText = "Slack community";
     const slackLinkUrl = "https://ukgovernmentdigital.slack.com/archives/C02AQUJ6WTC";
 
     const link = await getLink(this.page, slackLinkText);
